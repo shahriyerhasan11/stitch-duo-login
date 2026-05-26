@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FileQuestion, ClipboardCheck, FolderOpen, Award } from "lucide-react";
+import { FileQuestion, FolderOpen, Award } from "lucide-react";
 import { WidgetCard } from "@/components/dashboard/WidgetCard";
 import { PageHeading } from "@/components/dashboard/PageHeading";
 
