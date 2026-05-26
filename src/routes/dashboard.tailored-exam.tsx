@@ -1,12 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookOpenText, BarChart3, Languages, FlaskConical } from "lucide-react";
 import { PageHeading } from "@/components/dashboard/PageHeading";
+import { WidgetCard } from "@/components/dashboard/WidgetCard";
+import type { SubtopicId } from "@/lib/mcq/types";
 
-const modules = [
-  { n: "01", icon: BookOpenText, en: "Literature Review", bn: "সাহিত্য পর্যালোচনা" },
-  { n: "02", icon: BarChart3, en: "Data Integrity", bn: "উপাত্তের সততা" },
-  { n: "03", icon: Languages, en: "Linguistic Logic", bn: "ভাষাতাত্ত্বিক যুক্তি" },
-  { n: "04", icon: FlaskConical, en: "Hypothesis Design", bn: "অনুমান নকশা" },
+const modules: Array<{
+  subtopic: SubtopicId;
+  icon: React.ComponentType<{ className?: string }>;
+  en: string;
+  bn: string;
+}> = [
+  { subtopic: "literature", icon: BookOpenText, en: "Literature Review", bn: "সাহিত্য পর্যালোচনা" },
+  { subtopic: "data", icon: BarChart3, en: "Data Integrity", bn: "উপাত্তের সততা" },
+  { subtopic: "linguistic", icon: Languages, en: "Linguistic Logic", bn: "ভাষাতাত্ত্বিক যুক্তি" },
+  { subtopic: "hypothesis", icon: FlaskConical, en: "Hypothesis Design", bn: "অনুমান নকশা" },
 ];
 
 export const Route = createFileRoute("/dashboard/tailored-exam")({
@@ -23,21 +30,18 @@ function TailoredExam() {
         titleBn="কাস্টমাইজড পরীক্ষা"
         subtitle="Made for you!"
       />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {modules.map(({ n, icon: Icon, en, bn }) => (
-          <article
-            key={n}
-            className="flex h-56 flex-col rounded-2xl border border-border/70 bg-card/60 p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
-          >
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-muted text-foreground/70">
-              <Icon className="h-6 w-6" />
-            </div>
-            <div className="mt-auto">
-              <p className="text-xs uppercase tracking-wider text-muted-foreground">Module {n}</p>
-              <h3 className="mt-1 font-serif text-2xl text-foreground">{en}</h3>
-              <p className="font-serif text-base italic text-muted-foreground">{bn}</p>
-            </div>
-          </article>
+      <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-3">
+        {modules.map(({ subtopic, icon: Icon, en, bn }) => (
+          <WidgetCard
+            key={subtopic}
+            to="/dashboard/mcq"
+            search={{ subtopic }}
+            icon={<Icon className="h-7 w-7" />}
+            iconBg="bg-muted"
+            iconColor="text-foreground/70"
+            titleEn={en}
+            titleBn={bn}
+          />
         ))}
       </div>
     </>

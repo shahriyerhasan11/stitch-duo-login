@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FileQuestion, ClipboardCheck, FolderOpen, Award } from "lucide-react";
+import { FileQuestion, FolderOpen, Award } from "lucide-react";
 import { WidgetCard } from "@/components/dashboard/WidgetCard";
 import { PageHeading } from "@/components/dashboard/PageHeading";
 
@@ -14,18 +14,12 @@ function WeeklyCompetition() {
       <PageHeading titleEn="Weekly Competition" titleBn="সাপ্তাহিক প্রতিযোগিতা" />
       <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-3">
         <WidgetCard
+          to="/dashboard/mcq"
           icon={<FileQuestion className="h-7 w-7" />}
           iconBg="bg-emerald-100"
           iconColor="text-emerald-700"
           titleEn="Exam"
           titleBn="পরীক্ষা"
-        />
-        <WidgetCard
-          icon={<ClipboardCheck className="h-7 w-7" />}
-          iconBg="bg-sky-100"
-          iconColor="text-sky-700"
-          titleEn="Result"
-          titleBn="ফলাফল"
         />
         <WidgetCard
           icon={<FolderOpen className="h-7 w-7" />}
