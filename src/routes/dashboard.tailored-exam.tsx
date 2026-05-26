@@ -34,7 +34,8 @@ function TailoredExam() {
         {modules.map(({ subtopic, icon: Icon, en, bn }) => (
           <WidgetCard
             key={subtopic}
-            to={`/dashboard/mcq?subtopic=${subtopic}`}
+            to="/dashboard/mcq"
+            search={{ subtopic }}
             icon={<Icon className="h-7 w-7" />}
             iconBg="bg-muted"
             iconColor="text-foreground/70"
