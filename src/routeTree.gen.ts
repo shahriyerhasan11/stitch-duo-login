@@ -16,8 +16,10 @@ import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as DashboardWeeklyCompetitionRouteImport } from './routes/dashboard.weekly-competition'
 import { Route as DashboardTailoredExamRouteImport } from './routes/dashboard.tailored-exam'
 import { Route as DashboardQuestionBankRouteImport } from './routes/dashboard.question-bank'
+import { Route as DashboardMcqRouteImport } from './routes/dashboard.mcq'
 import { Route as DashboardFlashCardsRouteImport } from './routes/dashboard.flash-cards'
 import { Route as DashboardDynamicBookRouteImport } from './routes/dashboard.dynamic-book'
+import { Route as DashboardMcqExamRouteImport } from './routes/dashboard.mcq.exam'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -55,6 +57,11 @@ const DashboardQuestionBankRoute = DashboardQuestionBankRouteImport.update({
   path: '/question-bank',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardMcqRoute = DashboardMcqRouteImport.update({
+  id: '/mcq',
+  path: '/mcq',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardFlashCardsRoute = DashboardFlashCardsRouteImport.update({
   id: '/flash-cards',
   path: '/flash-cards',
@@ -65,6 +72,11 @@ const DashboardDynamicBookRoute = DashboardDynamicBookRouteImport.update({
   path: '/dynamic-book',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardMcqExamRoute = DashboardMcqExamRouteImport.update({
+  id: '/exam',
+  path: '/exam',
+  getParentRoute: () => DashboardMcqRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -72,20 +84,24 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/dashboard/dynamic-book': typeof DashboardDynamicBookRoute
   '/dashboard/flash-cards': typeof DashboardFlashCardsRoute
+  '/dashboard/mcq': typeof DashboardMcqRouteWithChildren
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
   '/dashboard/tailored-exam': typeof DashboardTailoredExamRoute
   '/dashboard/weekly-competition': typeof DashboardWeeklyCompetitionRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/mcq/exam': typeof DashboardMcqExamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/dashboard/dynamic-book': typeof DashboardDynamicBookRoute
   '/dashboard/flash-cards': typeof DashboardFlashCardsRoute
+  '/dashboard/mcq': typeof DashboardMcqRouteWithChildren
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
   '/dashboard/tailored-exam': typeof DashboardTailoredExamRoute
   '/dashboard/weekly-competition': typeof DashboardWeeklyCompetitionRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/dashboard/mcq/exam': typeof DashboardMcqExamRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -94,10 +110,12 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/dashboard/dynamic-book': typeof DashboardDynamicBookRoute
   '/dashboard/flash-cards': typeof DashboardFlashCardsRoute
+  '/dashboard/mcq': typeof DashboardMcqRouteWithChildren
   '/dashboard/question-bank': typeof DashboardQuestionBankRoute
   '/dashboard/tailored-exam': typeof DashboardTailoredExamRoute
   '/dashboard/weekly-competition': typeof DashboardWeeklyCompetitionRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/mcq/exam': typeof DashboardMcqExamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -107,20 +125,24 @@ export interface FileRouteTypes {
     | '/login'
     | '/dashboard/dynamic-book'
     | '/dashboard/flash-cards'
+    | '/dashboard/mcq'
     | '/dashboard/question-bank'
     | '/dashboard/tailored-exam'
     | '/dashboard/weekly-competition'
     | '/dashboard/'
+    | '/dashboard/mcq/exam'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/dashboard/dynamic-book'
     | '/dashboard/flash-cards'
+    | '/dashboard/mcq'
     | '/dashboard/question-bank'
     | '/dashboard/tailored-exam'
     | '/dashboard/weekly-competition'
     | '/dashboard'
+    | '/dashboard/mcq/exam'
   id:
     | '__root__'
     | '/'
@@ -128,10 +150,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/dashboard/dynamic-book'
     | '/dashboard/flash-cards'
+    | '/dashboard/mcq'
     | '/dashboard/question-bank'
     | '/dashboard/tailored-exam'
     | '/dashboard/weekly-competition'
     | '/dashboard/'
+    | '/dashboard/mcq/exam'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -191,6 +215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardQuestionBankRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/mcq': {
+      id: '/dashboard/mcq'
+      path: '/mcq'
+      fullPath: '/dashboard/mcq'
+      preLoaderRoute: typeof DashboardMcqRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/flash-cards': {
       id: '/dashboard/flash-cards'
       path: '/flash-cards'
@@ -205,12 +236,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardDynamicBookRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/mcq/exam': {
+      id: '/dashboard/mcq/exam'
+      path: '/exam'
+      fullPath: '/dashboard/mcq/exam'
+      preLoaderRoute: typeof DashboardMcqExamRouteImport
+      parentRoute: typeof DashboardMcqRoute
+    }
   }
 }
+
+interface DashboardMcqRouteChildren {
+  DashboardMcqExamRoute: typeof DashboardMcqExamRoute
+}
+
+const DashboardMcqRouteChildren: DashboardMcqRouteChildren = {
+  DashboardMcqExamRoute: DashboardMcqExamRoute,
+}
+
+const DashboardMcqRouteWithChildren = DashboardMcqRoute._addFileChildren(
+  DashboardMcqRouteChildren,
+)
 
 interface DashboardRouteChildren {
   DashboardDynamicBookRoute: typeof DashboardDynamicBookRoute
   DashboardFlashCardsRoute: typeof DashboardFlashCardsRoute
+  DashboardMcqRoute: typeof DashboardMcqRouteWithChildren
   DashboardQuestionBankRoute: typeof DashboardQuestionBankRoute
   DashboardTailoredExamRoute: typeof DashboardTailoredExamRoute
   DashboardWeeklyCompetitionRoute: typeof DashboardWeeklyCompetitionRoute
@@ -220,6 +271,7 @@ interface DashboardRouteChildren {
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardDynamicBookRoute: DashboardDynamicBookRoute,
   DashboardFlashCardsRoute: DashboardFlashCardsRoute,
+  DashboardMcqRoute: DashboardMcqRouteWithChildren,
   DashboardQuestionBankRoute: DashboardQuestionBankRoute,
   DashboardTailoredExamRoute: DashboardTailoredExamRoute,
   DashboardWeeklyCompetitionRoute: DashboardWeeklyCompetitionRoute,
