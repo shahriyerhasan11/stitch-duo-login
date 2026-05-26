@@ -18,7 +18,7 @@ export function DashboardHeader() {
   return (
     <header className="border-b border-border/60 bg-background/80 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Link to="/dashboard" className="font-serif text-xl tracking-tight text-primary">
+        <Link to="/dashboard" className="font-serif text-2xl tracking-tight text-primary sm:text-3xl">
           {t("brand", "en")} <span className="text-muted-foreground">| {t("brand", "bn")}</span>
         </Link>
         <nav className="hidden items-center gap-8 text-sm md:flex">
