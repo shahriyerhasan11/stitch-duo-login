@@ -23,15 +23,15 @@ export function WidgetCard({
   titleBn,
 }: WidgetCardProps) {
   const inner = (
-    <article className="group flex h-full flex-col items-center text-center">
+    <article className="group mx-auto flex h-full w-full max-w-[140px] flex-col items-center text-center">
       <div
         className={`flex aspect-square w-full items-center justify-center rounded-2xl border border-border/70 bg-card/60 shadow-sm transition group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-md ${iconBg}`}
       >
-        <div className={`flex h-14 w-14 items-center justify-center ${iconColor}`}>{icon}</div>
+        <div className={`flex h-10 w-10 items-center justify-center ${iconColor}`}>{icon}</div>
       </div>
-      <div className="mt-3 space-y-0.5">
-        <h3 className="font-serif text-base leading-tight text-foreground">{titleEn}</h3>
-        <p className="font-serif text-sm leading-tight text-muted-foreground">{titleBn}</p>
+      <div className="mt-2 space-y-0.5">
+        <h3 className="font-serif text-sm leading-tight text-foreground">{titleEn}</h3>
+        <p className="font-serif text-xs leading-tight text-muted-foreground">{titleBn}</p>
       </div>
     </article>
   );
