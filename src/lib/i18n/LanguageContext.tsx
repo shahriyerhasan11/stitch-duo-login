@@ -24,3 +24,13 @@ export function useLanguage() {
   if (!ctx) throw new Error("useLanguage must be used within LanguageProvider");
   return ctx;
 }
+
+/** Renders bilingual text inline as "EN / BN" */
+export function Bi({ en, bn, separator = " / " }: { en: string; bn: string; separator?: string }) {
+  return (
+    <>
+      {en}
+      <span className="text-muted-foreground">{separator}{bn}</span>
+    </>
+  );
+}

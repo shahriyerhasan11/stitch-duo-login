@@ -19,7 +19,11 @@ export const translations = {
     en: "Welcome back! Your academic workspace is ready.",
     bn: "স্বাগতম! আপনার একাডেমিক ওয়ার্কস্পেস প্রস্তুত।",
   },
-  dashboard: { en: "Go to Dashboard", bn: "ড্যাশবোর্ডে যান" },
+  dashboard: { en: "Dashboard", bn: "ড্যাশবোর্ড" },
+  courses: { en: "Courses", bn: "কোর্সসমূহ" },
+  research: { en: "Research", bn: "গবেষণা" },
+  library: { en: "Library", bn: "লাইব্রেরি" },
+  logout: { en: "Logout", bn: "লগ আউট" },
 } as const;
 
 export type TranslationKey = keyof typeof translations;
