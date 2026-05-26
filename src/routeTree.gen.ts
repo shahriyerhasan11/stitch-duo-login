@@ -10,11 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardWeeklyCompetitionRouteImport } from './routes/dashboard.weekly-competition'
+import { Route as DashboardTailoredExamRouteImport } from './routes/dashboard.tailored-exam'
+import { Route as DashboardQuestionBankRouteImport } from './routes/dashboard.question-bank'
+import { Route as DashboardFlashCardsRouteImport } from './routes/dashboard.flash-cards'
+import { Route as DashboardDynamicBookRouteImport } from './routes/dashboard.dynamic-book'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -22,30 +34,109 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardWeeklyCompetitionRoute =
+  DashboardWeeklyCompetitionRouteImport.update({
+    id: '/weekly-competition',
+    path: '/weekly-competition',
+    getParentRoute: () => DashboardRoute,
+  } as any)
+const DashboardTailoredExamRoute = DashboardTailoredExamRouteImport.update({
+  id: '/tailored-exam',
+  path: '/tailored-exam',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardQuestionBankRoute = DashboardQuestionBankRouteImport.update({
+  id: '/question-bank',
+  path: '/question-bank',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardFlashCardsRoute = DashboardFlashCardsRouteImport.update({
+  id: '/flash-cards',
+  path: '/flash-cards',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardDynamicBookRoute = DashboardDynamicBookRouteImport.update({
+  id: '/dynamic-book',
+  path: '/dynamic-book',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
+  '/dashboard/dynamic-book': typeof DashboardDynamicBookRoute
+  '/dashboard/flash-cards': typeof DashboardFlashCardsRoute
+  '/dashboard/question-bank': typeof DashboardQuestionBankRoute
+  '/dashboard/tailored-exam': typeof DashboardTailoredExamRoute
+  '/dashboard/weekly-competition': typeof DashboardWeeklyCompetitionRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/dashboard/dynamic-book': typeof DashboardDynamicBookRoute
+  '/dashboard/flash-cards': typeof DashboardFlashCardsRoute
+  '/dashboard/question-bank': typeof DashboardQuestionBankRoute
+  '/dashboard/tailored-exam': typeof DashboardTailoredExamRoute
+  '/dashboard/weekly-competition': typeof DashboardWeeklyCompetitionRoute
+  '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
+  '/dashboard/dynamic-book': typeof DashboardDynamicBookRoute
+  '/dashboard/flash-cards': typeof DashboardFlashCardsRoute
+  '/dashboard/question-bank': typeof DashboardQuestionBankRoute
+  '/dashboard/tailored-exam': typeof DashboardTailoredExamRoute
+  '/dashboard/weekly-competition': typeof DashboardWeeklyCompetitionRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/dashboard/dynamic-book'
+    | '/dashboard/flash-cards'
+    | '/dashboard/question-bank'
+    | '/dashboard/tailored-exam'
+    | '/dashboard/weekly-competition'
+    | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login'
-  id: '__root__' | '/' | '/login'
+  to:
+    | '/'
+    | '/login'
+    | '/dashboard/dynamic-book'
+    | '/dashboard/flash-cards'
+    | '/dashboard/question-bank'
+    | '/dashboard/tailored-exam'
+    | '/dashboard/weekly-competition'
+    | '/dashboard'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/login'
+    | '/dashboard/dynamic-book'
+    | '/dashboard/flash-cards'
+    | '/dashboard/question-bank'
+    | '/dashboard/tailored-exam'
+    | '/dashboard/weekly-competition'
+    | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
   LoginRoute: typeof LoginRoute
 }
 
@@ -58,6 +149,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -65,11 +163,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/weekly-competition': {
+      id: '/dashboard/weekly-competition'
+      path: '/weekly-competition'
+      fullPath: '/dashboard/weekly-competition'
+      preLoaderRoute: typeof DashboardWeeklyCompetitionRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/tailored-exam': {
+      id: '/dashboard/tailored-exam'
+      path: '/tailored-exam'
+      fullPath: '/dashboard/tailored-exam'
+      preLoaderRoute: typeof DashboardTailoredExamRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/question-bank': {
+      id: '/dashboard/question-bank'
+      path: '/question-bank'
+      fullPath: '/dashboard/question-bank'
+      preLoaderRoute: typeof DashboardQuestionBankRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/flash-cards': {
+      id: '/dashboard/flash-cards'
+      path: '/flash-cards'
+      fullPath: '/dashboard/flash-cards'
+      preLoaderRoute: typeof DashboardFlashCardsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/dynamic-book': {
+      id: '/dashboard/dynamic-book'
+      path: '/dynamic-book'
+      fullPath: '/dashboard/dynamic-book'
+      preLoaderRoute: typeof DashboardDynamicBookRouteImport
+      parentRoute: typeof DashboardRoute
+    }
   }
 }
 
+interface DashboardRouteChildren {
+  DashboardDynamicBookRoute: typeof DashboardDynamicBookRoute
+  DashboardFlashCardsRoute: typeof DashboardFlashCardsRoute
+  DashboardQuestionBankRoute: typeof DashboardQuestionBankRoute
+  DashboardTailoredExamRoute: typeof DashboardTailoredExamRoute
+  DashboardWeeklyCompetitionRoute: typeof DashboardWeeklyCompetitionRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardDynamicBookRoute: DashboardDynamicBookRoute,
+  DashboardFlashCardsRoute: DashboardFlashCardsRoute,
+  DashboardQuestionBankRoute: DashboardQuestionBankRoute,
+  DashboardTailoredExamRoute: DashboardTailoredExamRoute,
+  DashboardWeeklyCompetitionRoute: DashboardWeeklyCompetitionRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRouteWithChildren,
   LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
