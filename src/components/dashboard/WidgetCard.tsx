@@ -39,10 +39,18 @@ export function WidgetCard({
   );
 
   if (to) {
+    // Cast to any to allow dynamic path strings (e.g. external/templated routes)
+    // while keeping Link's runtime behavior.
+    const LinkAny = Link as unknown as React.ComponentType<{
+      to: string;
+      search?: Record<string, unknown>;
+      className?: string;
+      children?: ReactNode;
+    }>;
     return (
-      <Link to={to} className="block h-full">
+      <LinkAny to={to} search={search} className="block h-full">
         {inner}
-      </Link>
+      </LinkAny>
     );
   }
   return inner;
