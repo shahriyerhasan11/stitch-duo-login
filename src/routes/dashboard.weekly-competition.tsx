@@ -12,15 +12,13 @@ function WeeklyCompetition() {
   return (
     <>
       <PageHeading titleEn="Weekly Competition" titleBn="সাপ্তাহিক প্রতিযোগিতা" />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-3">
         <WidgetCard
           icon={<FileQuestion className="h-7 w-7" />}
           iconBg="bg-emerald-100"
           iconColor="text-emerald-700"
           titleEn="Exam"
           titleBn="পরীক্ষা"
-          description="Join the ongoing scholarship assessment."
-          badge={{ label: "Live Now", tone: "live" }}
         />
         <WidgetCard
           icon={<ClipboardCheck className="h-7 w-7" />}
@@ -28,8 +26,6 @@ function WeeklyCompetition() {
           iconColor="text-sky-700"
           titleEn="Result"
           titleBn="ফলাফল"
-          description="Check your latest performance metrics."
-          badge={{ label: "Updated", tone: "info" }}
         />
         <WidgetCard
           icon={<FolderOpen className="h-7 w-7" />}
@@ -37,7 +33,6 @@ function WeeklyCompetition() {
           iconColor="text-foreground/70"
           titleEn="Archive"
           titleBn="আর্কাইভ"
-          description="Browse previous competition papers."
         />
         <WidgetCard
           icon={<Award className="h-7 w-7" />}
@@ -45,7 +40,6 @@ function WeeklyCompetition() {
           iconColor="text-primary"
           titleEn="Leaderboard"
           titleBn="লিডারবোর্ড"
-          description="View the top scholars of the week."
         />
       </div>
     </>

@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LanguageToggle } from "@/components/auth/LanguageToggle";
+import { ThemeToggle } from "@/components/dashboard/ThemeToggle";
 import { t } from "@/lib/i18n/translations";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
@@ -41,7 +42,10 @@ export function DashboardHeader() {
             );
           })}
         </nav>
-        <LanguageToggle />
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <LanguageToggle />
+        </div>
       </div>
     </header>
   );
