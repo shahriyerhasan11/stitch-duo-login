@@ -32,7 +32,7 @@ function WeeklyCompetition() {
           badge={{ label: "Updated", tone: "info" }}
         />
         <WidgetCard
-          icon={<FolderStar className="h-7 w-7" />}
+          icon={<FolderOpen className="h-7 w-7" />}
           iconBg="bg-muted"
           iconColor="text-foreground/70"
           titleEn="Archive"
