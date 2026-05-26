@@ -17,6 +17,7 @@ export interface WidgetCardProps {
  */
 export function WidgetCard({
   to,
+  search,
   icon,
   iconBg = "bg-primary/10",
   iconColor = "text-primary",
