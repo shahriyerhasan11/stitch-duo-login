@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 export interface WidgetCardProps {
   to?: string;
+  search?: Record<string, unknown>;
   icon: ReactNode;
   iconBg?: string;
   iconColor?: string;
