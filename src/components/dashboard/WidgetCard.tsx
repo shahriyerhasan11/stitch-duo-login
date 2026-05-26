@@ -27,7 +27,7 @@ export function WidgetCard({
       <div
         className={`flex aspect-square w-full items-center justify-center rounded-2xl border border-border/70 bg-card/60 shadow-sm transition group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:shadow-md ${iconBg}`}
       >
-        <div className={`flex h-10 w-10 items-center justify-center ${iconColor}`}>{icon}</div>
+        <div className={`flex h-10 w-10 items-center justify-center [&_svg]:h-5 [&_svg]:w-5 ${iconColor}`}>{icon}</div>
       </div>
       <div className="mt-2 space-y-0.5">
         <h3 className="font-serif text-sm leading-tight text-foreground">{titleEn}</h3>
