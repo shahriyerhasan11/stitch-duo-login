@@ -8,9 +8,9 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
-import { LanguageProvider } from "@/lib/i18n/LanguageContext";
-import { ThemeProvider } from "@/lib/theme/ThemeContext";
+import { ThemeProvider } from "@/components/shared/ThemeToggle";
 import appCss from "../styles.css?url";
+import tokensCss from "../styles/tokens.css?url";
 
 function NotFoundComponent() {
   return (
@@ -37,13 +37,10 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
@@ -74,10 +71,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bangoma — Bilingual Academic Workspace" },
-      { name: "description", content: "Bangoma bilingual academic learning platform." },
+      { title: "Bangoma" },
+      { name: "description", content: "Bangoma — bilingual study companion." },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: tokensCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -101,13 +110,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <LanguageProvider>
-          <Outlet />
-        </LanguageProvider>
+        <Outlet />
       </ThemeProvider>
     </QueryClientProvider>
   );
