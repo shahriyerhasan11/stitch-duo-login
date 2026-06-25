@@ -9,26 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WeeklyExamRouteImport } from './routes/weekly-exam'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
-import { Route as DashboardWeeklyCompetitionRouteImport } from './routes/dashboard.weekly-competition'
-import { Route as DashboardTailoredExamRouteImport } from './routes/dashboard.tailored-exam'
-import { Route as DashboardQuestionBankRouteImport } from './routes/dashboard.question-bank'
-import { Route as DashboardMcqRouteImport } from './routes/dashboard.mcq'
-import { Route as DashboardFlashCardsRouteImport } from './routes/dashboard.flash-cards'
-import { Route as DashboardDynamicBookRouteImport } from './routes/dashboard.dynamic-book'
-import { Route as DashboardMcqExamRouteImport } from './routes/dashboard.mcq.exam'
+import { Route as WeeklyExamIndexRouteImport } from './routes/weekly-exam.index'
+import { Route as WeeklyExamReviewRouteImport } from './routes/weekly-exam.review'
+import { Route as WeeklyExamResultRouteImport } from './routes/weekly-exam.result'
+import { Route as WeeklyExamOngoingRouteImport } from './routes/weekly-exam.ongoing'
 
+const WeeklyExamRoute = WeeklyExamRouteImport.update({
+  id: '/weekly-exam',
+  path: '/weekly-exam',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -36,148 +32,103 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardIndexRoute = DashboardIndexRouteImport.update({
+const WeeklyExamIndexRoute = WeeklyExamIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => DashboardRoute,
+  getParentRoute: () => WeeklyExamRoute,
 } as any)
-const DashboardWeeklyCompetitionRoute =
-  DashboardWeeklyCompetitionRouteImport.update({
-    id: '/weekly-competition',
-    path: '/weekly-competition',
-    getParentRoute: () => DashboardRoute,
-  } as any)
-const DashboardTailoredExamRoute = DashboardTailoredExamRouteImport.update({
-  id: '/tailored-exam',
-  path: '/tailored-exam',
-  getParentRoute: () => DashboardRoute,
+const WeeklyExamReviewRoute = WeeklyExamReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => WeeklyExamRoute,
 } as any)
-const DashboardQuestionBankRoute = DashboardQuestionBankRouteImport.update({
-  id: '/question-bank',
-  path: '/question-bank',
-  getParentRoute: () => DashboardRoute,
+const WeeklyExamResultRoute = WeeklyExamResultRouteImport.update({
+  id: '/result',
+  path: '/result',
+  getParentRoute: () => WeeklyExamRoute,
 } as any)
-const DashboardMcqRoute = DashboardMcqRouteImport.update({
-  id: '/mcq',
-  path: '/mcq',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardFlashCardsRoute = DashboardFlashCardsRouteImport.update({
-  id: '/flash-cards',
-  path: '/flash-cards',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardDynamicBookRoute = DashboardDynamicBookRouteImport.update({
-  id: '/dynamic-book',
-  path: '/dynamic-book',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardMcqExamRoute = DashboardMcqExamRouteImport.update({
-  id: '/exam',
-  path: '/exam',
-  getParentRoute: () => DashboardMcqRoute,
+const WeeklyExamOngoingRoute = WeeklyExamOngoingRouteImport.update({
+  id: '/ongoing',
+  path: '/ongoing',
+  getParentRoute: () => WeeklyExamRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
-  '/dashboard/dynamic-book': typeof DashboardDynamicBookRoute
-  '/dashboard/flash-cards': typeof DashboardFlashCardsRoute
-  '/dashboard/mcq': typeof DashboardMcqRouteWithChildren
-  '/dashboard/question-bank': typeof DashboardQuestionBankRoute
-  '/dashboard/tailored-exam': typeof DashboardTailoredExamRoute
-  '/dashboard/weekly-competition': typeof DashboardWeeklyCompetitionRoute
-  '/dashboard/': typeof DashboardIndexRoute
-  '/dashboard/mcq/exam': typeof DashboardMcqExamRoute
+  '/weekly-exam': typeof WeeklyExamRouteWithChildren
+  '/weekly-exam/ongoing': typeof WeeklyExamOngoingRoute
+  '/weekly-exam/result': typeof WeeklyExamResultRoute
+  '/weekly-exam/review': typeof WeeklyExamReviewRoute
+  '/weekly-exam/': typeof WeeklyExamIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/dashboard/dynamic-book': typeof DashboardDynamicBookRoute
-  '/dashboard/flash-cards': typeof DashboardFlashCardsRoute
-  '/dashboard/mcq': typeof DashboardMcqRouteWithChildren
-  '/dashboard/question-bank': typeof DashboardQuestionBankRoute
-  '/dashboard/tailored-exam': typeof DashboardTailoredExamRoute
-  '/dashboard/weekly-competition': typeof DashboardWeeklyCompetitionRoute
-  '/dashboard': typeof DashboardIndexRoute
-  '/dashboard/mcq/exam': typeof DashboardMcqExamRoute
+  '/weekly-exam/ongoing': typeof WeeklyExamOngoingRoute
+  '/weekly-exam/result': typeof WeeklyExamResultRoute
+  '/weekly-exam/review': typeof WeeklyExamReviewRoute
+  '/weekly-exam': typeof WeeklyExamIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRouteWithChildren
   '/login': typeof LoginRoute
-  '/dashboard/dynamic-book': typeof DashboardDynamicBookRoute
-  '/dashboard/flash-cards': typeof DashboardFlashCardsRoute
-  '/dashboard/mcq': typeof DashboardMcqRouteWithChildren
-  '/dashboard/question-bank': typeof DashboardQuestionBankRoute
-  '/dashboard/tailored-exam': typeof DashboardTailoredExamRoute
-  '/dashboard/weekly-competition': typeof DashboardWeeklyCompetitionRoute
-  '/dashboard/': typeof DashboardIndexRoute
-  '/dashboard/mcq/exam': typeof DashboardMcqExamRoute
+  '/weekly-exam': typeof WeeklyExamRouteWithChildren
+  '/weekly-exam/ongoing': typeof WeeklyExamOngoingRoute
+  '/weekly-exam/result': typeof WeeklyExamResultRoute
+  '/weekly-exam/review': typeof WeeklyExamReviewRoute
+  '/weekly-exam/': typeof WeeklyExamIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/dashboard'
     | '/login'
-    | '/dashboard/dynamic-book'
-    | '/dashboard/flash-cards'
-    | '/dashboard/mcq'
-    | '/dashboard/question-bank'
-    | '/dashboard/tailored-exam'
-    | '/dashboard/weekly-competition'
-    | '/dashboard/'
-    | '/dashboard/mcq/exam'
+    | '/weekly-exam'
+    | '/weekly-exam/ongoing'
+    | '/weekly-exam/result'
+    | '/weekly-exam/review'
+    | '/weekly-exam/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
-    | '/dashboard/dynamic-book'
-    | '/dashboard/flash-cards'
-    | '/dashboard/mcq'
-    | '/dashboard/question-bank'
-    | '/dashboard/tailored-exam'
-    | '/dashboard/weekly-competition'
-    | '/dashboard'
-    | '/dashboard/mcq/exam'
+    | '/weekly-exam/ongoing'
+    | '/weekly-exam/result'
+    | '/weekly-exam/review'
+    | '/weekly-exam'
   id:
     | '__root__'
     | '/'
-    | '/dashboard'
     | '/login'
-    | '/dashboard/dynamic-book'
-    | '/dashboard/flash-cards'
-    | '/dashboard/mcq'
-    | '/dashboard/question-bank'
-    | '/dashboard/tailored-exam'
-    | '/dashboard/weekly-competition'
-    | '/dashboard/'
-    | '/dashboard/mcq/exam'
+    | '/weekly-exam'
+    | '/weekly-exam/ongoing'
+    | '/weekly-exam/result'
+    | '/weekly-exam/review'
+    | '/weekly-exam/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DashboardRoute: typeof DashboardRouteWithChildren
   LoginRoute: typeof LoginRoute
+  WeeklyExamRoute: typeof WeeklyExamRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/weekly-exam': {
+      id: '/weekly-exam'
+      path: '/weekly-exam'
+      fullPath: '/weekly-exam'
+      preLoaderRoute: typeof WeeklyExamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -187,105 +138,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/': {
-      id: '/dashboard/'
+    '/weekly-exam/': {
+      id: '/weekly-exam/'
       path: '/'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof DashboardIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      fullPath: '/weekly-exam/'
+      preLoaderRoute: typeof WeeklyExamIndexRouteImport
+      parentRoute: typeof WeeklyExamRoute
     }
-    '/dashboard/weekly-competition': {
-      id: '/dashboard/weekly-competition'
-      path: '/weekly-competition'
-      fullPath: '/dashboard/weekly-competition'
-      preLoaderRoute: typeof DashboardWeeklyCompetitionRouteImport
-      parentRoute: typeof DashboardRoute
+    '/weekly-exam/review': {
+      id: '/weekly-exam/review'
+      path: '/review'
+      fullPath: '/weekly-exam/review'
+      preLoaderRoute: typeof WeeklyExamReviewRouteImport
+      parentRoute: typeof WeeklyExamRoute
     }
-    '/dashboard/tailored-exam': {
-      id: '/dashboard/tailored-exam'
-      path: '/tailored-exam'
-      fullPath: '/dashboard/tailored-exam'
-      preLoaderRoute: typeof DashboardTailoredExamRouteImport
-      parentRoute: typeof DashboardRoute
+    '/weekly-exam/result': {
+      id: '/weekly-exam/result'
+      path: '/result'
+      fullPath: '/weekly-exam/result'
+      preLoaderRoute: typeof WeeklyExamResultRouteImport
+      parentRoute: typeof WeeklyExamRoute
     }
-    '/dashboard/question-bank': {
-      id: '/dashboard/question-bank'
-      path: '/question-bank'
-      fullPath: '/dashboard/question-bank'
-      preLoaderRoute: typeof DashboardQuestionBankRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/mcq': {
-      id: '/dashboard/mcq'
-      path: '/mcq'
-      fullPath: '/dashboard/mcq'
-      preLoaderRoute: typeof DashboardMcqRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/flash-cards': {
-      id: '/dashboard/flash-cards'
-      path: '/flash-cards'
-      fullPath: '/dashboard/flash-cards'
-      preLoaderRoute: typeof DashboardFlashCardsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/dynamic-book': {
-      id: '/dashboard/dynamic-book'
-      path: '/dynamic-book'
-      fullPath: '/dashboard/dynamic-book'
-      preLoaderRoute: typeof DashboardDynamicBookRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/mcq/exam': {
-      id: '/dashboard/mcq/exam'
-      path: '/exam'
-      fullPath: '/dashboard/mcq/exam'
-      preLoaderRoute: typeof DashboardMcqExamRouteImport
-      parentRoute: typeof DashboardMcqRoute
+    '/weekly-exam/ongoing': {
+      id: '/weekly-exam/ongoing'
+      path: '/ongoing'
+      fullPath: '/weekly-exam/ongoing'
+      preLoaderRoute: typeof WeeklyExamOngoingRouteImport
+      parentRoute: typeof WeeklyExamRoute
     }
   }
 }
 
-interface DashboardMcqRouteChildren {
-  DashboardMcqExamRoute: typeof DashboardMcqExamRoute
+interface WeeklyExamRouteChildren {
+  WeeklyExamOngoingRoute: typeof WeeklyExamOngoingRoute
+  WeeklyExamResultRoute: typeof WeeklyExamResultRoute
+  WeeklyExamReviewRoute: typeof WeeklyExamReviewRoute
+  WeeklyExamIndexRoute: typeof WeeklyExamIndexRoute
 }
 
-const DashboardMcqRouteChildren: DashboardMcqRouteChildren = {
-  DashboardMcqExamRoute: DashboardMcqExamRoute,
+const WeeklyExamRouteChildren: WeeklyExamRouteChildren = {
+  WeeklyExamOngoingRoute: WeeklyExamOngoingRoute,
+  WeeklyExamResultRoute: WeeklyExamResultRoute,
+  WeeklyExamReviewRoute: WeeklyExamReviewRoute,
+  WeeklyExamIndexRoute: WeeklyExamIndexRoute,
 }
 
-const DashboardMcqRouteWithChildren = DashboardMcqRoute._addFileChildren(
-  DashboardMcqRouteChildren,
-)
-
-interface DashboardRouteChildren {
-  DashboardDynamicBookRoute: typeof DashboardDynamicBookRoute
-  DashboardFlashCardsRoute: typeof DashboardFlashCardsRoute
-  DashboardMcqRoute: typeof DashboardMcqRouteWithChildren
-  DashboardQuestionBankRoute: typeof DashboardQuestionBankRoute
-  DashboardTailoredExamRoute: typeof DashboardTailoredExamRoute
-  DashboardWeeklyCompetitionRoute: typeof DashboardWeeklyCompetitionRoute
-  DashboardIndexRoute: typeof DashboardIndexRoute
-}
-
-const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardDynamicBookRoute: DashboardDynamicBookRoute,
-  DashboardFlashCardsRoute: DashboardFlashCardsRoute,
-  DashboardMcqRoute: DashboardMcqRouteWithChildren,
-  DashboardQuestionBankRoute: DashboardQuestionBankRoute,
-  DashboardTailoredExamRoute: DashboardTailoredExamRoute,
-  DashboardWeeklyCompetitionRoute: DashboardWeeklyCompetitionRoute,
-  DashboardIndexRoute: DashboardIndexRoute,
-}
-
-const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
-  DashboardRouteChildren,
+const WeeklyExamRouteWithChildren = WeeklyExamRoute._addFileChildren(
+  WeeklyExamRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DashboardRoute: DashboardRouteWithChildren,
   LoginRoute: LoginRoute,
+  WeeklyExamRoute: WeeklyExamRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

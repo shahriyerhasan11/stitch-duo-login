@@ -41,7 +41,7 @@ function LoginPage() {
             <p className="pt-2 text-sm text-muted-foreground">{t("subtitle", "en")}</p>
             <p className="text-sm text-muted-foreground">{t("subtitle", "bn")}</p>
           </div>
-          <LoginForm onSuccess={() => navigate({ to: "/dashboard" })} />
+          <LoginForm onSuccess={() => navigate({ to: "/" })} />
           <div className="mt-8 border-t border-border pt-6 text-center text-sm">
             <p className="text-muted-foreground">
               {t("newTo", lang)}{" "}
